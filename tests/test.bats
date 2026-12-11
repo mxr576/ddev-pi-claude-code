@@ -45,10 +45,13 @@ health_checks() {
   assert_success
   assert_output --partial "pi-claude-code"
 
-  # Verify CLAUDE_CONFIG_DIR points to .ddev/pi/claude
+  # Verify CLAUDE_CONFIG_DIR points to .ddev/pi/claude and is self-gitignored
   run ddev exec -s pi printenv CLAUDE_CONFIG_DIR
   assert_success
   assert_output "/var/www/html/.ddev/pi/claude"
+  assert_file_exist .ddev/pi/claude/.gitignore
+  run grep -qx '\*' .ddev/pi/claude/.gitignore
+  assert_success
 
   # Verify telemetry and auto-updater environment variables
   run ddev exec -s pi printenv DISABLE_TELEMETRY
